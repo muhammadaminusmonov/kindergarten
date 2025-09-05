@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block css %}
+{% endblock css %}
+
+{% block title %}
+{% endblock title %}
+
+{% block button %}
+{% endblock button %}
+
+{% block main %}
+<div class="row">
+    <div class="col-md-12">
+        <!-- The time line -->
+        <div class="timeline">
+            {% for notification in notifications %}
+                <div class="time-label">
+                    <span class="bg-red">{{notification.notified_at|date:"d M Y"}}</span>
+                </div>
+                <!-- /.timeline-label -->
+                <!-- timeline item -->
+                <div>
+                    <i class="fas fa-envelope bg-blue"></i>
+                    <div class="timeline-item">
+                        <span class="time"><i class="fas fa-clock"></i>{{notification.notified_at|date:"H:i"}}</span>
+                        <h3 class="timeline-header"><a href="#">{{notification.title}}</a></h3>
+
+                        <div class="timeline-body">{{notification.content}}</div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock main %}
+
+{% block js %}
+{% endblock js %}
